@@ -1,0 +1,290 @@
+:root {
+  --paper: #ffffff;
+  --ink: #16202a;
+  --muted: #5b6873;
+  --line: #d5dbe0;
+  --wire: #16202a;
+  --wireless: #0b7285;
+  --none: #c92a2a;
+  --pick: #ffd43b;
+  --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono: "Spline Sans Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 18px/1.55 var(--sans);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+}
+
+p {
+  max-width: 68ch;
+  margin: 0 0 16px;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* a port label, like the ones printed on a patch panel */
+.port {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 2px 8px;
+  border: 1px solid var(--ink);
+  font: 500 0.8rem var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+section {
+  border-top: 2px solid var(--ink);
+  padding-top: 16px;
+  margin-top: 40px;
+}
+
+section:first-of-type {
+  margin-top: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.status {
+  padding: 24px 0;
+}
+
+/* opening */
+.hero {
+  display: grid;
+  gap: 16px 48px;
+  align-items: end;
+}
+
+.lede {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.result {
+  border-left: 4px solid var(--ink);
+  padding-left: 16px;
+}
+
+.result p {
+  margin: 0;
+}
+
+.result .result-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin-bottom: 8px;
+}
+
+.result-numbers span {
+  display: flex;
+  flex-direction: column;
+}
+
+.result-numbers b {
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.caption {
+  font-size: 0.95rem;
+  margin: 6px 0 0;
+}
+
+.terms {
+  margin: 0;
+}
+
+.terms dt {
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.terms dd {
+  margin: 0;
+}
+
+/* worm map */
+.map {
+  margin: 24px 0 8px;
+}
+
+.map-ends {
+  display: flex;
+  justify-content: space-between;
+  font: 0.85rem var(--mono);
+  color: var(--muted);
+}
+
+.map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.frame {
+  fill: none;
+  stroke: var(--line);
+}
+
+.ruler {
+  stroke: var(--muted);
+  vector-effect: non-scaling-stroke;
+}
+
+.zoom-box {
+  fill: none;
+  stroke: var(--ink);
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.dot {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dot:focus,
+.dot:focus-visible {
+  outline: none;
+}
+
+.dot.level-1 {
+  fill: color-mix(in srgb, var(--wireless) 30%, var(--paper));
+}
+
+.dot.level-2 {
+  fill: color-mix(in srgb, var(--wireless) 65%, var(--paper));
+}
+
+.dot.level-3 {
+  fill: var(--wireless);
+}
+
+.dot.level-0 {
+  fill: var(--paper);
+  stroke: var(--none);
+}
+
+.dot.no-wires {
+  fill: var(--paper);
+  stroke: var(--muted);
+  stroke-dasharray: 2 2;
+}
+
+.cross {
+  stroke: var(--none);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.ring {
+  fill: none;
+  pointer-events: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ring.outer {
+  stroke: var(--ink);
+  stroke-width: 6;
+}
+
+.ring.inner {
+  stroke: var(--pick);
+  stroke-width: 3;
+}
+
+.head-zoom {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+.head-zoom h2 {
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+
+.head-zoom h2:first-child {
+  margin-top: 0;
+}
+
+.readout {
+  min-height: 3.2em;
+  margin: 8px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--ink);
+  background: var(--paper);
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.legend svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.legend .count {
+  margin-left: auto;
+  font-family: var(--mono);
+}
+
+@media (min-width: 860px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .head-zoom {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
