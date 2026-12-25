@@ -107,7 +107,7 @@ Commit message: <the message from the stage>
 - Never use `dangerouslySetInnerHTML` or `eval`. Show the search text as plain text only.
 - No outside scripts, fonts, analytics or trackers.
 - Download only the pinned files in section 6 and keep the checksum checks.
-- Run `npm audit --omit=dev` in stages 1 and 9, and report anything high or critical.
+- Run `npm audit --omit=dev` in stages 1 and 8, and report anything high or critical.
 
 ### Not in this project
 
@@ -121,7 +121,6 @@ Python 3.11 or newer with `numpy`, `pandas`, `scipy`, `openpyxl` and `pytest`. N
 CLAUDE.md
 README.md
 LICENSE                 MIT, for our own code
-netlify.toml
 requirements.txt
 pipeline/download.py    gets the raw files
 pipeline/worm.py        loads, cleans and analyses
@@ -130,6 +129,7 @@ pipeline/test_worm.py   the numbers in section 7
 data/raw/               ignored by git
 data/soma.csv           cell positions, committed
 web/                    the site
+web/vercel.json         deploy settings and security headers
 docs/DEVPOST.md         the submission text
 ```
 
@@ -485,29 +485,23 @@ Do them in order. Each ends with one commit that **the human** makes. Stop after
 **Done when** the download prints 98 raw files and 302 positions, and `.venv/bin/python -m pytest` passes.
 **Stop and ask for this commit:** `feat: load wired and wireless maps`
 
-### Stage 3. Measure the backups
+### Stage 3. Measure the backups and export for the site
 
 - Add the tests for all other rows of section 7, including the second table.
-
-**Done when** every row of section 7 is tested and passes.
-**Stop and ask for this commit:** `feat: test backups against chance`
-
-### Stage 4. Export for the site
-
 - Add `pipeline/export.py`. It writes `web/public/data/worm.json` in the shape of section 8, and prints the totals.
 - Add `web/src/worm.ts` with the types and one load function.
 
-**Done when** the file is under 400 KB, holds 302 cells and 3,604 wires, and 2,341 wires have at least one message.
-**Stop and ask for this commit:** `feat: export data for the site`
+**Done when** every row of section 7 is tested and passes, and `worm.json` is under 400 KB, holds 302 cells and 3,604 wires, and 2,341 wires have at least one message.
+**Stop and ask for this commit:** `feat: test backups and export data for the site`
 
-### Stage 5. Opening and worm map
+### Stage 4. Opening and worm map
 
 - Add the colours, fonts and page frame, then section 1 of the site.
 
 **Done when** the page reads well at 360px and 1280px, and hovering or focusing a dot names the cell.
 **Stop and ask for this commit:** `feat: show the worm and its cells`
 
-### Stage 6. Cut a wire
+### Stage 5. Cut a wire
 
 This is the demo, so it gets the most care.
 
@@ -517,23 +511,23 @@ This is the demo, so it gets the most care.
 **Done when** AVAL with all wires cut shows 40 of 42 still linked, RIAL shows 0 of 27, and both work by keyboard alone.
 **Stop and ask for this commit:** `feat: cut wires and find backups`
 
-### Stage 7. Who has a plan B?
+### Stage 6. Who has a plan B?
 
 - Build section 3 of the site.
 
 **Done when** the ten highlighted cells match section 7, and clicking one opens it in section 2.
 **Stop and ask for this commit:** `feat: compare cells with chance`
 
-### Stage 8. Method, limits and sources
+### Stage 7. Method, limits and sources
 
 - Build section 4 of the site. Include every limit from section 3 and every source from section 11.
 
 **Done when** each claim on the page has a number from `worm.json` or a source link.
 **Stop and ask for this commit:** `docs: explain method, limits and sources`
 
-### Stage 9. Final check and deploy files
+### Stage 8. Final check and deploy files
 
-- Add `netlify.toml` with base `web`, command `npm run build`, publish `dist`, and these headers for every page:
+- Add `web/vercel.json` for Vercel. The Vercel project uses `web` as its Root Directory, so Vite is detected and builds `npm run build` into `dist`. Set these headers for every page:
   - `Content-Security-Policy: default-src 'self'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`
   - `X-Content-Type-Options: nosniff`
   - `Referrer-Policy: strict-origin-when-cross-origin`
@@ -544,7 +538,7 @@ This is the demo, so it gets the most care.
 **Done when** the build has no warnings about our code, and all tests pass.
 **Stop and ask for this commit:** `chore: polish and prepare deploy`
 
-### Stage 10. Submission text
+### Stage 9. Submission text
 
 - Write `docs/DEVPOST.md` with title, one-line pitch, background, why it matters, method, findings, limits, what is next, built with, sources and the AI note.
 - Add a two-minute video script. Suggested order: the question, cut a wire on AVAL, cut all, switch to RIAL, the chance chart, the limits.
@@ -555,7 +549,7 @@ This is the demo, so it gets the most care.
 
 ### If time runs short
 
-It is better to submit something small and correct. Protect stages 1 to 4, 6, 8 and 10. Cut in this order: the zoomed head view, animation, the chart in stage 7 (use a simple table), then the full worm map (keep only the search box). After **17:00 on 26 December**, start no new feature. Go to stages 8 to 10.
+It is better to submit something small and correct. Protect stages 1 to 3, 5, 7 and 9. Cut in this order: the zoomed head view, animation, the chart in stage 6 (use a simple table), then the full worm map (keep only the search box). After **17:00 on 26 December**, start no new feature. Go to stages 7 to 9.
 
 ## 11. Sources and AI note
 
@@ -577,11 +571,11 @@ It is better to submit something small and correct. Protect stages 1 to 4, 6, 8 
 
 ## 12. Only the human can do these
 
-List them again at the end of Stage 10. Apart from the commits, do not wait for them before that.
+List them again at the end of Stage 9. Apart from the commits, do not wait for them before that.
 
 - Make the commit at the end of each stage, and push.
 - Confirm with the organisers that the team is eligible (students only), and join on Devpost.
 - Create the GitHub repo.
-- Connect Netlify and check the live link.
+- Import the repo in Vercel, set the Root Directory to `web`, and check the live link.
 - Read the AI note and the claims, and correct anything that is not true for the team.
 - Record the video and submit before 21:00 on 26 December.
