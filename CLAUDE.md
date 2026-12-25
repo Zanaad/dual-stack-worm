@@ -547,9 +547,6 @@ This is the demo, so it gets the most care.
 **Done when** a stranger can run the project from the README alone.
 **Stop and ask for this commit:** `docs: add submission text and video script`
 
-### If time runs short
-
-It is better to submit something small and correct. Protect stages 1 to 3, 5, 7 and 9. Cut in this order: the zoomed head view, animation, the chart in stage 6 (use a simple table), then the full worm map (keep only the search box). After **17:00 on 26 December**, start no new feature. Go to stages 7 to 9.
 
 ## 11. Sources and AI note
 
@@ -574,8 +571,5 @@ It is better to submit something small and correct. Protect stages 1 to 3, 5, 7 
 List them again at the end of Stage 9. Apart from the commits, do not wait for them before that.
 
 - Make the commit at the end of each stage, and push.
-- Confirm with the organisers that the team is eligible (students only), and join on Devpost.
-- Create the GitHub repo.
 - Import the repo in Vercel, set the Root Directory to `web`, and check the live link.
 - Read the AI note and the claims, and correct anything that is not true for the team.
-- Record the video and submit before 21:00 on 26 December.

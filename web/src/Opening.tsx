@@ -1,17 +1,10 @@
-import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
-import type { Cell, Worm } from "./worm"
+import { memo, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react"
+import { KIND, type Cell, type Worm } from "./worm"
 
 const HEAD_END = -200
 const FULL = { r: 2.6, x: -322, y: -62, w: 744, h: 132 }
 const ZOOM = { r: 1.15, x: -316, y: -62, w: 118, h: 78 }
 const viewBox = (v: typeof FULL) => `${v.x} ${v.y} ${v.w} ${v.h}`
-const KIND: Record<Cell["kind"], string> = {
-  sensory: "senses the outside world",
-  inter: "passes signals between cells",
-  motor: "drives muscles",
-  pharynx: "works the feeding pump",
-  other: "role not classified",
-}
 const LEVELS = [
   { key: "level-3", text: "80% or more of its wires backed" },
   { key: "level-2", text: "50% to 79% backed" },
@@ -44,7 +37,7 @@ function Mark({ k, x, y, r }: { k: string; x: number; y: number; r: number }) {
 
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`
 
-export default function Opening({ worm }: { worm: Worm }) {
+function Opening({ worm, onPick }: { worm: Worm; onPick: (cell: number) => void }) {
   const { cells, totals } = worm
   const [active, setActive] = useState<number | null>(null)
   const [rover, setRover] = useState(() => cells.findIndex((c) => c.name === "AVAL"))
@@ -67,6 +60,11 @@ export default function Opening({ worm }: { worm: Worm }) {
 
   const views = useMemo(() => {
     const move = (e: KeyboardEvent<SVGCircleElement>, i: number) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault()
+        onPick(i)
+        return
+      }
       const at = order.indexOf(i)
       const to = e.key === "Home" ? 0 : e.key === "End" ? order.length - 1 : at + (STEP[e.key] ?? 0)
       if (to === at || to < 0 || to >= order.length) return
@@ -93,9 +91,10 @@ export default function Opening({ worm }: { worm: Worm }) {
             cy={y}
             r={r * 1.4}
             fill="transparent"
-            role="img"
+            role="button"
             tabIndex={i === rover ? 0 : -1}
             onPointerEnter={() => setActive(i)}
+            onClick={() => onPick(i)}
             onFocus={() => {
               setActive(i)
               setRover(i)
@@ -113,7 +112,7 @@ export default function Opening({ worm }: { worm: Worm }) {
       full: draw(() => true, (c) => c.along >= HEAD_END, FULL.r),
       zoom: draw((c) => c.along < HEAD_END, (c) => c.along < HEAD_END, ZOOM.r),
     }
-  }, [cells, nudge, order, rover])
+  }, [cells, nudge, order, rover, onPick])
 
   const ring = (inView: boolean, r: number) => {
     if (active === null || !inView) return null
@@ -175,7 +174,7 @@ export default function Opening({ worm }: { worm: Worm }) {
         </svg>
         <p className="muted caption">Each dot is a cell, seen from the side with the back up. Ticks every 0.1 mm. Dashed box: the head, zoomed below.</p>
         <p className="readout" aria-hidden="true">
-          {active === null ? "Point at a cell, or tab to the map and use the arrow keys, to see its name." : describe(cells[active])}
+          {active === null ? "Point at a cell to see its name, and click it to cut its wires. By keyboard: tab to the map, use the arrow keys, press Enter." : describe(cells[active])}
         </p>
       </div>
 
@@ -219,3 +218,5 @@ export default function Opening({ worm }: { worm: Worm }) {
     </section>
   )
 }
+
+export default memo(Opening)

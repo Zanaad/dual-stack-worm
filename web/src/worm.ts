@@ -22,6 +22,14 @@ export type Cell = {
 
 export type Wire = { from: number; to: number; strength: number; messages: number[] }; // indexes; [] = no backup
 
+export const KIND: Record<Cell["kind"], string> = {
+  sensory: "senses the outside world",
+  inter: "passes signals between cells",
+  motor: "drives muscles",
+  pharynx: "works the feeding pump",
+  other: "role not classified",
+}
+
 let loading: Promise<Worm> | undefined;
 
 // kept in one promise so the file is fetched once, even if called twice

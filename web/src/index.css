@@ -279,6 +279,233 @@ section:first-of-type {
   font-family: var(--mono);
 }
 
+/* controls */
+button,
+input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  min-height: 44px;
+}
+
+button {
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: color-mix(in srgb, var(--line) 50%, var(--paper));
+}
+
+button[aria-pressed="true"] {
+  background: var(--pick);
+}
+
+button[aria-disabled="true"] {
+  color: var(--muted);
+  border-color: var(--line);
+  background: var(--paper);
+  cursor: default;
+}
+
+input {
+  width: 100%;
+  padding: 6px 12px;
+}
+
+section > h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+}
+
+/* cut a wire */
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.search {
+  flex: 1 1 240px;
+  max-width: 360px;
+}
+
+.search label {
+  display: block;
+  font-weight: 700;
+}
+
+.matches,
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.quick {
+  margin: 0;
+}
+
+.panel-head {
+  margin: 28px 0 0;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.panel-head p {
+  margin: 0 0 8px;
+}
+
+.cell-name {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.said {
+  min-height: 1.6em;
+  margin: 16px 0 0;
+  font-weight: 700;
+}
+
+.tally {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.panel {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 8px 0 12px;
+  padding: 0;
+}
+
+.cable {
+  display: grid;
+  grid-template-columns: minmax(48px, 1fr) 6ch 3ch;
+  grid-template-areas: "line to strength" "via via via";
+  align-items: center;
+  gap: 0 12px;
+  width: 100%;
+  padding: 6px 12px;
+  border-color: var(--line);
+  text-align: left;
+}
+
+.cable:hover {
+  border-color: var(--ink);
+}
+
+.cable[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--ink);
+}
+
+.line {
+  grid-area: line;
+  position: relative;
+  height: 22px;
+}
+
+.wire {
+  position: absolute;
+  top: 6px;
+  border-top: 2px solid var(--wire);
+  transition: left 250ms ease-out, right 250ms ease-out;
+}
+
+.wire.left {
+  left: 0;
+  right: 50%;
+}
+
+.wire.right {
+  left: 50%;
+  right: 0;
+}
+
+.linked .wire.left,
+.lost .wire.left {
+  right: 60%;
+}
+
+.linked .wire.right,
+.lost .wire.right {
+  left: 60%;
+}
+
+.x {
+  position: absolute;
+  left: 50%;
+  top: 1px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  fill: none;
+  stroke: var(--none);
+  stroke-width: 2;
+}
+
+.air {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 16px;
+  border-top: 2px dashed var(--wireless);
+  transform-origin: left;
+  animation: air-in 300ms ease-out;
+}
+
+@keyframes air-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.to {
+  grid-area: to;
+}
+
+.lost .to {
+  color: var(--muted);
+}
+
+.strength {
+  grid-area: strength;
+  text-align: right;
+  color: var(--muted);
+}
+
+.via {
+  grid-area: via;
+  font-size: 0.95rem;
+}
+
+.lost .via {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire,
+  .air {
+    transition: none;
+    animation: none;
+  }
+}
+
 @media (min-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -286,5 +513,9 @@ section:first-of-type {
 
   .head-zoom {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
