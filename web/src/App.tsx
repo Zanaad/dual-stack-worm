@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import CutWire from "./CutWire"
 import Opening from "./Opening"
+import PlanB from "./PlanB"
 import { loadWorm, type Wire, type Worm } from "./worm"
 
 export default function App() {
@@ -43,6 +44,7 @@ export default function App() {
     <main>
       <Opening worm={worm} onPick={openCell} />
       <CutWire worm={worm} cell={picked} wires={outgoing[picked]} onPick={setPicked} />
+      <PlanB worm={worm} onPick={openCell} />
     </main>
   )
 }
