@@ -180,8 +180,9 @@ section:first-of-type {
   vector-effect: non-scaling-stroke;
 }
 
-.dot:focus,
-.dot:focus-visible {
+/* the yellow ring marks the focused cell, so the box outline would double it */
+.target:focus,
+.target:focus-visible {
   outline: none;
 }
 
@@ -323,7 +324,7 @@ section > h2 {
 .picker {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 16px;
 }
 
@@ -347,8 +348,9 @@ section > h2 {
   padding: 0;
 }
 
+/* lines the quick picks up with the search box, below its label */
 .quick {
-  margin: 0;
+  margin: 1.55em 0 0;
 }
 
 .panel-head {

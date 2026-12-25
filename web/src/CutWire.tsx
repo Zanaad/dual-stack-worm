@@ -15,9 +15,11 @@ export default function CutWire({ worm, cell, wires, onPick }: Props) {
   const { cells } = worm
   const me = cells[cell]
   const [query, setQuery] = useState("")
-  const [state, setState] = useState({ cell, cut: new Set<Wire>(), said: "" })
-  // cuts belong to one cell; picking another starts with every wire whole
-  const current = state.cell === cell ? state : { cell, cut: new Set<Wire>(), said: `${me.name} picked. ${me.wires} outgoing wires.` }
+  const fresh = () => ({ cell, cut: new Set<Wire>(), said: `${me.name} picked. ${me.wires} outgoing wires.` })
+  const [state, setState] = useState(fresh)
+  // picking a cell, even one seen before, starts with every wire whole
+  if (state.cell !== cell) setState(fresh())
+  const current = state.cell === cell ? state : fresh()
 
   const rows = useMemo(() => cut(worm, [...wires].sort((a, b) => b.strength - a.strength)), [worm, wires])
   const cutRows = rows.filter((r) => current.cut.has(r.wire))
@@ -25,7 +27,13 @@ export default function CutWire({ worm, cell, wires, onPick }: Props) {
 
   const matches = useMemo(() => {
     const q = query.trim().toUpperCase()
-    return q ? cells.map((c, i) => ({ name: c.name, i })).filter((c) => c.name.includes(q)).slice(0, 8) : []
+    if (!q) return []
+    const rank = (name: string) => (name.startsWith(q) ? 0 : 1)
+    return cells
+      .map((c, i) => ({ name: c.name, i }))
+      .filter((c) => c.name.includes(q))
+      .sort((a, b) => rank(a.name) - rank(b.name) || a.name.localeCompare(b.name))
+      .slice(0, 8)
   }, [cells, query])
 
   const toggle = (wire: Wire) => {
