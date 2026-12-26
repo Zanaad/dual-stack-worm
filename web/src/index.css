@@ -625,6 +625,65 @@ a {
   color: var(--ink);
 }
 
+/* method */
+.steps {
+  max-width: 68ch;
+  margin: 0 0 20px;
+  padding-left: 1.4em;
+}
+
+.steps li {
+  margin: 0 0 10px;
+}
+
+.callout {
+  margin: 20px 0;
+  padding: 16px;
+  border: 2px solid var(--ink);
+}
+
+.callout p {
+  margin: 0;
+}
+
+.callout-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+  margin-bottom: 8px;
+}
+
+.callout-numbers span {
+  display: flex;
+  flex-direction: column;
+}
+
+.callout-numbers b {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.limits,
+.sources {
+  max-width: 68ch;
+  margin: 0 0 16px;
+  padding-left: 1.4em;
+}
+
+.limits li,
+.sources li {
+  margin: 0 0 8px;
+}
+
+.note {
+  max-width: 68ch;
+  margin: 0;
+  padding: 12px 16px;
+  border-left: 4px solid var(--wireless);
+  color: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .wire,
   .air {
