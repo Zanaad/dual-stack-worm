@@ -1,0 +1,69 @@
+1
+00:00:00,000 --> 00:00:07,500
+Hi, I'm Dafina. With my teammate Zana, I built Dual-Stack Worm.
+
+2
+00:00:07,500 --> 00:00:13,500
+A worm's brain has just 302 cells.
+
+3
+00:00:13,500 --> 00:00:20,500
+They talk in two ways — fast wires, and slower wireless chemical messages.
+
+4
+00:00:20,500 --> 00:00:26,500
+So we asked: if you cut a wire, is there a wireless plan B?
+
+5
+00:00:26,500 --> 00:00:33,500
+Let's try it. This is AVAL, a cell that helps the worm reverse.
+
+6
+00:00:33,500 --> 00:00:42,000
+I'll cut one of its wires — and it's still linked.
+A wireless message can reach the same cell.
+
+7
+00:00:42,000 --> 00:00:48,500
+Now cut all of them at once.
+
+8
+00:00:48,500 --> 00:00:56,500
+40 of AVAL's 42 wires still have a backup — far more than chance.
+
+9
+00:00:56,500 --> 00:01:03,500
+But not every cell is so lucky. Here's RIAL.
+
+10
+00:01:03,500 --> 00:01:11,500
+Cut its wires, and nothing. Zero of 27.
+
+11
+00:01:11,500 --> 00:01:18,500
+RIAL sends no wireless message at all. No plan B.
+
+12
+00:01:18,500 --> 00:01:26,500
+This chart puts every tested cell against what chance alone would give.
+
+13
+00:01:26,500 --> 00:01:33,500
+Most sit on the line — the overlap is mostly just neighbours.
+
+14
+00:01:33,500 --> 00:01:41,000
+A few stand out, above or below. Those are the cells worth testing first.
+
+15
+00:01:41,000 --> 00:01:48,500
+One honest note: a backup only means a route is possible on paper.
+
+16
+00:01:48,500 --> 00:01:56,500
+We didn't test behaviour. Everything comes from published maps,
+and our code and sources are open.
+
+17
+00:01:56,500 --> 00:02:01,500
+Dual-Stack Worm. Thanks for watching!
